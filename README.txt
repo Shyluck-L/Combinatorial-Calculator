@@ -1,4 +1,4 @@
-Combinatorial Calculator — Discrete Mathematics Programming Assignment
+Combinatorial Calculator — Discrete Mathematics Assignment
 
 執行：雙擊 index.html，使用瀏覽器開啟即可。
 所有檔案請放在同一資料夾：
