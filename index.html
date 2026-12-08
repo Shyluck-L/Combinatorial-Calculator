@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Combinatorial calculator: permutations, combinations, sequences, Eulerian numbers, Stirling numbers and distributions." name="description"/>
+<title>Combinatorial Calculator</title>
+<!-- 想修改外觀：請開啟同資料夾的 style.css -->
+<link href="style.css" rel="stylesheet"/>
+<!-- 使用 defer，讓 HTML 載入完成後再執行 JavaScript -->
+<script defer="" src="script.js"></script>
+</head>
+<body>
+<header class="site-header">
+<div class="container header-inner">
+<div>
+<p class="eyebrow">DISCRETE MATHEMATICS</p>
+<h1>Combinatorial Calculator</h1>
+
+</div>
+<div aria-hidden="true" class="header-mark">∑</div>
+</div>
+</header>
+<main class="app-layout"><aside class="sidebar"><p class="sidebar-label">CALCULATORS / 計算功能</p><nav aria-label="Calculator sections" class="side-nav"><button aria-controls="permutations" aria-selected="true" class="nav-item active" data-target="permutations" type="button"><span class="nav-part">Part 1</span><span class="nav-description">Permutations &amp; Combinations</span><span class="nav-zh">排列與組合</span></button><button aria-controls="sequences" aria-selected="false" class="nav-item" data-target="sequences" type="button"><span class="nav-part">Part 2</span><span class="nav-description">Number Sequences</span><span class="nav-zh">數列計算</span></button><button aria-controls="eulerian" aria-selected="false" class="nav-item" data-target="eulerian" type="button"><span class="nav-part">Part 3</span><span class="nav-description">Eulerian Numbers</span><span class="nav-zh">Eulerian 數</span></button><button aria-controls="stirling" aria-selected="false" class="nav-item" data-target="stirling" type="button"><span class="nav-part">Part 4</span><span class="nav-description">Stirling Numbers</span><span class="nav-zh">Stirling 數</span></button><button aria-controls="distributions" aria-selected="false" class="nav-item" data-target="distributions" type="button"><span class="nav-part">Bonus</span><span class="nav-description">Distribution Problems</span><span class="nav-zh">物品分配</span></button></nav></aside><div class="work-area"><section aria-labelledby="permutations-title" class="calculator-card" id="permutations">
+<div class="section-heading">
+<div><span class="section-kicker">PART 01</span><h2 id="permutations-title">Permutations &amp; Combinations <small class="heading-translation">排列與組合</small></h2>
+<p>Calculate four counting formulas using integers n and r , where 0 ≤ r ≤ n.  輸入 n 與 r，計算四種排列組合方式。</p></div>
+</div>
+<form class="control-panel" id="permutation-form" novalidate="">
+<div class="field"><label for="perm-n">n</label><input id="perm-n" min="0" name="n" required="" step="1" type="number" value="7"/></div>
+<div class="field"><label for="perm-r">r</label><input id="perm-r" min="0" name="r" required="" step="1" type="number" value="3"/></div>
+<button class="primary-button" type="submit">Compute All / 計算</button>
+</form>
+<p class="error-message" hidden="" id="permutation-error" role="alert"></p>
+<div aria-live="polite" class="results-grid" id="permutation-results">
+<article class="result-tile"><div class="result-name"><span class="math-label">P(n, r)</span><small class="result-subtitle">Permutation · order matters, no repetition</small></div><div class="result-right"><output class="result-number" id="perm-p">—</output><button aria-label="查看公式 / View formula" class="info-button" data-formula="perm" type="button">i</button></div></article>
+<article class="result-tile"><div class="result-name"><span class="math-label">C(n, r)</span><small class="result-subtitle">Combination · order does not matter</small></div><div class="result-right"><output class="result-number" id="perm-c">—</output><button aria-label="查看公式 / View formula" class="info-button" data-formula="comb" type="button">i</button></div></article>
+<article class="result-tile"><div class="result-name"><span class="math-label">n r</span><small class="result-subtitle">Arrangement · repetition allowed</small></div><div class="result-right"><output class="result-number" id="perm-power">—</output><button aria-label="查看公式 / View formula" class="info-button" data-formula="power" type="button">i</button></div></article>
+<article class="result-tile"><div class="result-name"><span class="math-label">C(n + r − 1, r)</span><small class="result-subtitle">Selection · repetition allowed</small></div><div class="result-right"><output class="result-number" id="perm-repeat">—</output><button aria-label="查看公式 / View formula" class="info-button" data-formula="repeat" type="button">i</button></div></article>
+</div>
+<p class="note">For n = 0 and r = 0, the counting convention gives one empty arrangement/selection.</p>
+</section><section aria-labelledby="sequences-title" class="calculator-card" hidden="" id="sequences">
+<div class="section-heading"><div><span class="section-kicker">PART 02</span><h2 id="sequences-title">Five Number Sequences <small class="heading-translation">數列計算</small></h2>
+<p>Display the first n terms of each sequence.  產生五種數列的前 n 項。</p></div></div>
+<form class="control-panel" id="sequence-form" novalidate="">
+<div class="field"><label for="seq-n">Number of terms (n)</label><input id="seq-n" max="100" min="0" required="" step="1" type="number" value="10"/></div>
+<button class="primary-button" type="submit">Generate Sequences / 計算</button>
+</form>
+<p class="error-message" hidden="" id="sequence-error" role="alert"></p>
+<div aria-live="polite" class="sequence-list" id="sequence-results">
+<article class="sequence-row"><div><h3>Catalan Numbers</h3></div><div class="sequence-right"><output class="sequence-output" id="seq-catalan">—</output><button aria-label="查看公式 / View formula" class="info-button" data-formula="catalan" type="button">i</button></div></article>
+<article class="sequence-row"><div><h3>Triangular Numbers</h3></div><div class="sequence-right"><output class="sequence-output" id="seq-triangular">—</output><button aria-label="查看公式 / View formula" class="info-button" data-formula="triangular" type="button">i</button></div></article>
+<article class="sequence-row"><div><h3>Harmonic Numbers</h3></div><div class="sequence-right"><output class="sequence-output" id="seq-harmonic">—</output><button aria-label="查看公式 / View formula" class="info-button" data-formula="harmonic" type="button">i</button></div></article>
+<article class="sequence-row"><div><h3>Fibonacci Numbers</h3></div><div class="sequence-right"><output class="sequence-output" id="seq-fibonacci">—</output><button aria-label="查看公式 / View formula" class="info-button" data-formula="fibonacci" type="button">i</button></div></article>
+<article class="sequence-row"><div><h3>Lucas Numbers</h3></div><div class="sequence-right"><output class="sequence-output" id="seq-lucas">—</output><button aria-label="查看公式 / View formula" class="info-button" data-formula="lucas" type="button">i</button></div></article>
+</div>
+<p class="note">Index conventions are shown beside each sequence. Harmonic numbers are displayed as decimals (10 digits after the decimal point).</p>
+</section><section aria-labelledby="eulerian-title" class="calculator-card" hidden="" id="eulerian">
+<div class="section-heading"><div><span class="section-kicker">PART 03</span><h2 id="eulerian-title">Eulerian Numbers <small class="heading-translation">Eulerian 數</small></h2>
+<p>Calculate a(m, 0), a(m, 1), …, a(m, m − 1).  計算 a(m,0) 至 a(m,m−1)。</p></div></div>
+<form class="control-panel" id="eulerian-form" novalidate="">
+<div class="field"><label for="euler-m">m</label><input id="euler-m" max="100" min="1" required="" step="1" type="number" value="5"/></div>
+<button class="primary-button" type="submit">Compute Eulerian Numbers / 計算</button>
+</form>
+<p class="error-message" hidden="" id="eulerian-error" role="alert"></p>
+
+<div aria-live="polite" class="chip-results" id="eulerian-results"><span class="placeholder">Results appear here.</span></div>
+</section><section aria-labelledby="stirling-title" class="calculator-card" hidden="" id="stirling">
+<div class="section-heading"><div><span class="section-kicker">PART 04</span><h2 id="stirling-title">Stirling Numbers of the Second Kind <small class="heading-translation">第二類 Stirling 數</small></h2>
+<p>Calculate S(m, 1), S(m, 2), …, S(m, n), where 1 ≤ n ≤ m.  計算 S(m,1) 至 S(m,n)。</p></div></div>
+<form class="control-panel" id="stirling-form" novalidate="">
+<div class="field"><label for="stirling-m">m</label><input id="stirling-m" max="100" min="1" required="" step="1" type="number" value="6"/></div>
+<div class="field"><label for="stirling-n">n</label><input id="stirling-n" max="100" min="1" required="" step="1" type="number" value="4"/></div>
+<button class="primary-button" type="submit">Compute Stirling Numbers / 計算</button>
+</form>
+<p class="error-message" hidden="" id="stirling-error" role="alert"></p>
+
+<div aria-live="polite" class="chip-results" id="stirling-results"><span class="placeholder">Results appear here.</span></div>
+</section><section aria-labelledby="distribution-title" class="calculator-card bonus-card" hidden="" id="distributions">
+<div class="section-heading"><div><span class="section-kicker">BONUS · 8 CASES</span><h2 id="distribution-title">Distribution Calculator <small class="heading-translation">物品分配問題</small></h2>
+<p>Count how to distribute m objects among n containers.  根據物品及容器的條件，計算八種分配方式。</p></div></div>
+<form id="distribution-form" novalidate="">
+<div class="control-panel">
+<div class="field"><label for="dist-m">Objects (m)</label><input id="dist-m" max="100" min="0" required="" step="1" type="number" value="6"/></div>
+<div class="field"><label for="dist-n">Containers (n)</label><input id="dist-n" max="100" min="1" required="" step="1" type="number" value="3"/></div>
+</div>
+<div aria-label="Distribution conditions" class="switch-panel" role="group">
+<label class="toggle-label"><input checked="" id="distinct-objects" type="checkbox"/><span>Distinct objects / 物品可區分 <small>(objects are different)</small></span></label>
+<label class="toggle-label"><input checked="" id="distinct-containers" type="checkbox"/><span>Distinct containers / 容器可區分 <small>(containers are labeled)</small></span></label>
+<label class="toggle-label"><input checked="" id="empty-allowed" type="checkbox"/><span>Allow empty containers / 允許空容器 <small>(some containers may remain empty)</small></span></label>
+</div>
+<div class="button-row"><button class="primary-button" type="submit">Calculate Distribution / 計算</button><button class="secondary-button" id="show-all-cases" type="button">Show All 8 Cases</button></div>
+</form>
+<p class="error-message" hidden="" id="distribution-error" role="alert"></p>
+<div aria-live="polite" class="distribution-feature">
+<div><p class="result-label" id="dist-case-label">Selected case</p><p class="formula" id="dist-formula">—</p><p class="dist-description" id="dist-description">Choose conditions and calculate.</p></div>
+
+<div class="distribution-right"><output class="distribution-answer" id="dist-result">—</output><button aria-label="查看公式 / View formula" class="info-button" data-formula="distribution" type="button">i</button></div></div>
+<div class="all-cases" hidden="" id="all-cases">
+<div class="all-cases-heading"><h3>All 8 Distribution Cases</h3><p>Uses the current m and n. “No” under empty containers means every container must receive an object.</p></div>
+<div class="table-scroll"><table><thead><tr><th>Distinct objects</th><th>Distinct containers</th><th>Empty allowed</th><th>Formula</th><th>Answer</th></tr></thead><tbody id="all-cases-body"></tbody></table></div>
+</div>
+<p class="note">For impossible distributions (for example, m &lt; n with no empty containers), the answer is 0. In the identical-objects / identical-containers case, p(m, n) denotes the number of partitions of integer m into exactly n positive parts.</p>
+</section></div></main>
+<footer class="site-footer" align="center"><div class="container"><p>DISCRETE MATHEMATICS</p><p>© 2026 Combinatorial Calculator · Developed by LC</p></div></footer>
+<div class="modal-backdrop" hidden="" id="formula-modal" role="presentation"><div aria-labelledby="formula-title" aria-modal="true" class="formula-dialog" role="dialog"><div class="modal-header"><h3 id="formula-title">Formula / 計算公式</h3><button aria-label="Close / 關閉" class="modal-close" id="close-formula" type="button">×</button></div><div class="modal-expression" id="formula-expression"></div><p class="modal-explanation" id="formula-explanation"></p></div></div></body>
+</html>

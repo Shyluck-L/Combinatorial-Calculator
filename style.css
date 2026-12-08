@@ -1,0 +1,159 @@
+/* ============================================================
+   ① 配色改 01 的 :root
+   ② 側邊欄寬度改 03 的 --sidebar-width
+   ③ 字體大小改 02、05、07
+   ④ 手機版排版改 11
+   ============================================================ */
+
+/* 01. 全站主題色與尺寸：主要改色區 */
+:root {
+  --page-bg: #fbfaff;            /* 網頁最外層背景：極淡紫 */
+  --sidebar-bg: #f8f4ff;         /* 左側選單背景 */
+  --card-bg: #ffffff;            /* 主內容白底 */
+  --result-bg: #faf7ff;          /* 結果區塊淡紫底 */
+  --primary: #9976d3;            /* 主要按鈕紫色 */
+  --primary-hover: #805abf;      /* 按鈕滑鼠移入後 */
+  --primary-soft: #ece2fc;       /* 選中功能的淡紫底 */
+  --text: #453957;               /* 主要文字 */
+  --muted: #8b809d;              /* 次要文字 */
+  --purple-text: #6846a7;       /* 數字、標籤的重點紫 */
+  --border: #eae2f5;             /* 淺紫邊框 */
+  --danger: #a53055;             /* 錯誤訊息 */
+  --sidebar-width: 245px;        /* 左側選單的寬度 */
+  --page-width: 1180px;          /* 整體最大寬度 */
+  --radius: 14px;                /* 卡片圓角 */
+}
+
+/* 02. 基本字體與重設 */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page-bg); color: var(--text); font-family: Inter, "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; line-height: 1.55; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid #cbb3f2; outline-offset: 2px; }
+[hidden] { display: none !important; }
+.container { max-width: var(--page-width); margin-inline: auto; }
+
+/* 03. 頂部標題列＋左右分欄：改 --sidebar-width 可調左欄 */
+.site-header { max-width: var(--page-width); margin: 26px auto 0; background: #f4edff; border: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0; }
+.header-inner { padding: 23px 31px; display: flex; align-items: center; justify-content: space-between; }
+.eyebrow { margin: 0 0 4px; font-size: 10px; color: var(--purple-text); letter-spacing: 1.4px; font-weight: 800; }
+h1 { margin: 0; font-size: clamp(22px, 3vw, 31px); letter-spacing: -.7px; color: #604394; }
+.subtitle { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+.header-mark { font-family: Georgia, serif; font-size: 42px; font-weight: bold; color: #a98bdd; }
+.app-layout { max-width: var(--page-width); min-height: 580px; margin: 0 auto; display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); border: 1px solid var(--border); border-top: 0; background: white; border-radius: 0 0 var(--radius) var(--radius); overflow: hidden; }
+
+/* 04. 左側選單：選取狀態、文字大小、間距 */
+.sidebar { background: var(--sidebar-bg); border-right: 1px solid var(--border); padding: 22px 13px; }
+.sidebar-label { color: #a193b4; letter-spacing: 1px; font-weight: 800; font-size: 10px; margin: 0 10px 14px; }
+.side-nav { display: flex; flex-direction: column; gap: 7px; }
+.nav-item { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 2px; background: transparent; color: var(--muted); border: 1px solid transparent; padding: 12px 14px; border-radius: 10px; }
+.nav-item:hover { background: #f0eafb; }
+.nav-item.active { color: var(--purple-text); background: var(--primary-soft); border-color: #e5d8f9; }
+.nav-part { font-size: 14px; font-weight: 800; }
+.nav-description { font-size: 11px; line-height: 1.35; }
+.nav-zh { font-size: 11px; opacity: .85; }
+
+/* 05. 右側卡片與標題：右側只有選中的 Part 出現 */
+.work-area { padding: 28px 30px 36px; min-width: 0; }
+.calculator-card { width: 100%; }
+.section-heading { margin-bottom: 21px; }
+.section-kicker { display: block; font-size: 11px; letter-spacing: 1.2px; font-weight: 800; color: var(--primary); margin-bottom: 5px; }
+h2 { font-size: clamp(21px, 2.5vw, 26px); line-height: 1.3; letter-spacing: -.5px; margin: 0; }
+.heading-translation { display: block; color: #9b8aaf; font-weight: 500; font-size: 13px; letter-spacing: 0; margin-top: 5px; }
+.section-heading p { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+
+/* 06. 數值輸入區與按鈕 */
+.control-panel { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin-bottom: 15px; }
+.field { flex: 1 1 115px; max-width: 210px; min-width: 0; }
+.field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.field input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); background: white; border-radius: 9px; color: var(--text); }
+.field input:focus { border-color: var(--primary); }
+.primary-button, .secondary-button { border-radius: 9px; border: 1px solid var(--primary); padding: 10px 16px; font-size: 12px; font-weight: 750; min-height: 43px; }
+.primary-button { color: #fff; background: var(--primary); }
+.primary-button:hover { background: var(--primary-hover); }
+.secondary-button { background: white; color: var(--purple-text); }
+.secondary-button:hover { background: var(--result-bg); }
+.button-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+.error-message { color: var(--danger); background: #fff0f5; padding: 10px 13px; border-radius: 8px; font-size: 12px; }
+
+/* 07. 結果卡片：數字在右，i 圖示在數字「更右側」 */
+.results-grid, .sequence-list, .chip-results { background: var(--result-bg); border: 1px solid var(--border); border-radius: 11px; padding: 10px 17px; margin-top: 20px; }
+.result-tile, .sequence-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 13px 0; border-bottom: 1px solid var(--border); }
+.result-tile:last-child, .sequence-row:last-child { border-bottom: 0; }
+.result-name { min-width: 0; }
+.math-label { display: block; font-family: Georgia, 'Times New Roman', serif; font-size: 17px; color: var(--text); }
+.result-subtitle { display: block; font-size: 10px; color: var(--muted); margin-top: 4px; }
+.result-right, .sequence-right, .distribution-right { display: flex; align-items: center; justify-content: flex-end; gap: 9px; min-width: 0; }
+.result-number, .distribution-answer { color: var(--purple-text); font-size: 20px; font-weight: 800; overflow-wrap: anywhere; text-align: right; }
+.info-button { flex: 0 0 22px; height: 22px; padding: 0; border: 1px solid #ceb9eb; color: #805eb7; background: #efe6ff; border-radius: 50%; font-size: 12px; line-height: 1; font-weight: 800; font-family: Georgia, serif; }
+.info-button:hover { background: #dfcefa; }
+.note { margin: 16px 0 0; font-size: 11px; color: var(--muted); }
+
+/* 08. 數列 / Eulerian / Stirling：長數列自動換行，不跑出卡片 */
+.sequence-row { align-items: flex-start; }
+.sequence-row h3 { font-size: 13px; margin: 0; }
+.sequence-right { max-width: 68%; }
+.sequence-output { display: block; min-width: 0; text-align: right; font-size: 12px; color: var(--purple-text); overflow-wrap: anywhere; line-height: 1.8; }
+.chip-results { display: flex; flex-direction: column; gap: 0; }
+.number-chip { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.number-chip:last-child { border-bottom: 0; }
+.chip-label { font-family: Georgia,serif; font-size: 15px; }
+.chip-value { color: var(--purple-text); font-weight: 800; text-align: right; overflow-wrap: anywhere; }
+.chip-right { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.placeholder { font-size: 12px; color: var(--muted); }
+
+/* 09. Bonus：開關選項 / 配置結果 / 全部八種表格 */
+.switch-panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.toggle-label { display: flex; align-items: flex-start; gap: 8px; border: 1px solid var(--border); background: var(--result-bg); border-radius: 10px; padding: 12px; font-size: 12px; cursor: pointer; }
+.toggle-label input { accent-color: var(--primary); margin-top: 3px; }
+.toggle-label small { display: block; font-size: 10px; color: var(--muted); margin-top: 4px; }
+.distribution-feature { margin-top: 21px; background: var(--result-bg); border: 1px solid var(--border); border-radius: 11px; padding: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.result-label { font-size: 11px; color: var(--muted); margin: 0 0 7px; }
+.formula { font-family: Georgia, serif; font-size: 20px; margin: 0; color: var(--text); }
+.dist-description { font-size: 11px; color: var(--muted); margin: 8px 0 0; }
+.all-cases { margin-top: 20px; }
+.all-cases-heading h3 { font-size: 15px; margin: 0; }
+.all-cases-heading p { color: var(--muted); font-size: 11px; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 9px; }
+table { border-collapse: collapse; min-width: 590px; width: 100%; text-align: left; }
+th, td { padding: 11px; border-bottom: 1px solid var(--border); font-size: 11px; }
+th { color: var(--purple-text); background: #f6f1fe; }
+tr:last-child td { border-bottom: 0; }
+
+/* 10. 公式彈出視窗：點結果最右邊的 i 才顯示 */
+.modal-backdrop { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; background: #30244377; }
+.formula-dialog { width: min(100%, 420px); background: white; border-radius: 15px; box-shadow: 0 18px 55px #30244340; border: 1px solid var(--border); padding: 22px; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.modal-header h3 { font-size: 17px; color: var(--purple-text); margin: 0; }
+.modal-close { width: 29px; height: 29px; background: #f3edff; border: 0; border-radius: 8px; color: var(--purple-text); font-size: 21px; }
+.modal-expression { margin: 20px 0; padding: 18px 12px; font-family: Georgia, serif; font-size: 22px; line-height: 1.5; border-radius: 9px; color: var(--purple-text); background: var(--result-bg); text-align: center; overflow-wrap: anywhere; }
+.modal-explanation { color: var(--muted); font-size: 13px; margin: 0; line-height: 1.8; }
+.site-footer { max-width: var(--page-width); margin: 14px auto 30px; padding: 0 15px; font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; }
+.site-footer p { margin: 0; }
+
+/* 11. 響應式版面：小螢幕時左側選單移到上方，可橫向捲動 */
+@media (max-width: 760px) {
+  .site-header { margin-top: 0; border-radius: 0; }
+  .header-inner { padding: 17px 18px; }
+  .app-layout { grid-template-columns: minmax(0, 1fr); border-radius: 0; }
+  .sidebar { padding: 10px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .sidebar-label { display: none; }
+  .side-nav { flex-direction: row; gap: 6px; overflow-x: auto; }
+  .nav-item { width: auto; flex: 0 0 auto; white-space: nowrap; padding: 9px 13px; }
+  .nav-description, .nav-zh { display: none; }
+  .work-area { padding: 23px 17px; }
+  .switch-panel { grid-template-columns: 1fr; }
+  .distribution-feature { align-items: flex-start; }
+  .sequence-row { flex-direction: column; align-items: stretch; gap: 6px; }
+  .sequence-right { max-width: none; justify-content: space-between; }
+  .sequence-output { text-align: left; }
+  .site-footer { flex-direction: column; }
+}
+@media (max-width: 420px) {
+  .header-mark { display: none; }
+  .field { max-width: none; }
+  .control-panel { align-items: stretch; }
+  .control-panel .primary-button { width: 100%; }
+  .result-subtitle { max-width: 185px; }
+  .result-number { font-size: 17px; }
+}
